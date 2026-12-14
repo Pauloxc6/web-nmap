@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nmap Visual Mapper — Análise Local de XML</title>
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </head>
+    <body>
+        <!-- ======================================================================
+       CABEÇALHO PRINCIPAL
+       ====================================================================== -->
+        <header>
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <line x1="12" y1="2" x2="12" y2="6"></line>
+                        <line x1="12" y1="18" x2="12" y2="22"></line>
+                        <line x1="2" y1="12" x2="6" y2="12"></line>
+                        <line x1="18" y1="12" x2="22" y2="12"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1>
+                        Nmap Visual Mapper
+                        <span class="brand-badge">100% Local / Offline</span>
+                    </h1>
+                    <p id="scanMetaInfo">Processamento client-side via FileReader &amp; DOMParser — nenhum dado sai do seu navegador</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <input type="file" id="xmlFileInput" accept=".xml,text/xml" class="hidden" />
+                <button type="button" class="btn-primary" id="btnSelectFile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Abrir XML do Nmap
+                </button>
+                <button type="button" class="btn-accent" id="btnLoadSample">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <span data-i18n="loadSample">Carregar Exemplo XML</span>
+                </button>
+                <a
+                    href="terminal.html"
+                    id="btnOpenTerminal"
+                    style="
+                        text-decoration: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.4rem;
+                        padding: 0.52rem 0.85rem;
+                        border-radius: var(--radius-md);
+                        font-size: 0.84rem;
+                        font-weight: 600;
+                        background: var(--bg-elevated);
+                        color: var(--accent-cyan);
+                        border: 1px solid var(--border-color);
+                    "
+                >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    <span id="openTerminalLabel">Terminal</span>
+                </a>
+                <button type="button" id="btnToggleLang" title="Switch language / Alternar idioma (PT / EN)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span id="langBadge">PT / EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ======================================================================
+       CONTEÚDO PRINCIPAL
+       ====================================================================== -->
+        <main>
+            <!-- Área de Drag & Drop -->
+            <section class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Área para soltar ou selecionar arquivo XML do Nmap">
+                <div class="dropzone-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <polyline points="9 15 12 12 15 15"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h2 id="dropzoneTitle">Arraste e solte seu arquivo <code>scan.xml</code> aqui ou clique para selecionar</h2>
+                    <p id="dropzoneSubtitle">
+                        Compatível com saídas geradas por <code>nmap -oX arquivo.xml</code> ou <code>nmap -A -oA prefixo</code> (inclui suporte automático a <code>--traceroute</code>, detecção de SO e
+                        versões de serviços).
+                    </p>
+                </div>
+            </section>
+
+            <!-- Área de Dashboard (Exibida após carregar XML) -->
+            <div id="dashboardContent" class="hidden dashboard-stack">
+                <!-- Barra de Estatísticas -->
+                <section class="stats-grid" aria-label="Estatísticas do Scan">
+                    <div class="stat-card stat-card--emerald">
+                        <div class="stat-info">
+                            <span>Hosts Online (Up)</span>
+                            <strong id="statActiveHosts">0</strong>
+                            <small id="statOfflineHidden" class="stat-sub stat-sub--muted">0 offline ocultado(s)</small>
+                        </div>
+                        <div class="stat-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-card--amber">
+                        <div class="stat-info">
+                            <span>Portas Abertas</span>
+                            <strong id="statOpenPorts">0</strong>
+                        </div>
+                        <div class="stat-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-card--rose">
+                        <div class="stat-info">
+                            <span>Alertas / CVEs</span>
+                            <strong id="statTotalVulns">0</strong>
+                            <small id="statVulnHostsCount" class="stat-sub stat-sub--rose">0 host(s) afetado(s)</small>
+                        </div>
+                        <div class="stat-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-card--purple">
+                        <div class="stat-info">
+                            <span>Serviços Únicos</span>
+                            <strong id="statUniqueServices">0</strong>
+                        </div>
+                        <div class="stat-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Barra de Abas e Filtros -->
+                <section class="toolbar">
+                    <div class="tabs-bar">
+                        <div class="tabs" role="tablist">
+                            <button type="button" class="tab-btn active" data-tab="tab-topology" role="tab" aria-selected="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="18" cy="5" r="3"></circle>
+                                    <circle cx="6" cy="12" r="3"></circle>
+                                    <circle cx="18" cy="19" r="3"></circle>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                </svg>
+                                Mapa de Topologia
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="tab-hosts" role="tab" aria-selected="false">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                                </svg>
+                                Hosts Online &amp; Detalhes
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="tab-vulns" role="tab" aria-selected="false">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                Vulnerabilidades &amp; Riscos
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="tab-matrix" role="tab" aria-selected="false">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                                    <line x1="15" y1="3" x2="15" y2="21"></line>
+                                </svg>
+                                Matriz Host × Porta
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="tab-charts" role="tab" aria-selected="false">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                </svg>
+                                Gráficos (SO &amp; Serviços)
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="tab-diff" role="tab" aria-selected="false">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 3h5v5"></path>
+                                    <path d="M4 20L21 3"></path>
+                                    <path d="M21 16v5h-5"></path>
+                                    <path d="M15 15l6 6"></path>
+                                    <path d="M4 4l5 5"></path>
+                                </svg>
+                                Comparar Scans (Diff)
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ====================================================================
+           ABA 1: MAPA DE TOPOLOGIA (GRAFO INTERATIVO EM CANVAS)
+           ==================================================================== -->
+                <section id="tab-topology" class="tab-panel active">
+                    <div class="topology-wrapper" id="topologyContainer">
+                        <div class="canvas-controls">
+                            <button type="button" class="btn-sm" id="btnToggleLayout" title="Alternar modo de organização dos nós">
+                                Layout: <strong id="layoutLabel" class="layout-label-accent">Força Física</strong>
+                            </button>
+                            <button type="button" class="btn-sm" id="btnZoomIn" title="Aumentar Zoom">+</button>
+                            <button type="button" class="btn-sm" id="btnZoomOut" title="Diminuir Zoom">−</button>
+                            <button type="button" class="btn-sm" id="btnResetView" title="Centralizar e resetar visualização">Centralizar</button>
+                            <button type="button" class="btn-sm btn-accent" id="btnExportPng" title="Exportar imagem PNG da topologia">Exportar PNG</button>
+                        </div>
+
+                        <canvas id="topologyCanvas"></canvas>
+
+                        <div class="canvas-tooltip" id="canvasTooltip"></div>
+
+                        <div class="canvas-legend">
+                            <div class="legend-item"><span class="legend-dot legend-dot--scanner"></span> Scanner (Origem)</div>
+                            <div class="legend-item"><span class="legend-dot legend-dot--hop"></span> Roteador / Hop / Sub-rede</div>
+                            <div class="legend-item"><span class="legend-dot legend-dot--online"></span> Host Online</div>
+                            <div class="legend-item"><span class="legend-dot legend-dot--critical"></span> Host com CVE / Risco Crítico-Alto</div>
+                            <div class="legend-item"><span class="legend-dot legend-dot--medium"></span> Alerta Médio / Filtrado</div>
+                            <div class="legend-item legend-item--note">• Somente hosts online (up) exibidos • Clique no nó para detalhes</div>
+                        </div>
+
+                        <!-- Painel Lateral de Inspeção do Host -->
+                        <aside class="host-drawer" id="hostDrawer" aria-label="Detalhes do Host Selecionado">
+                            <div class="drawer-header">
+                                <div>
+                                    <h3 id="drawerTitle">192.168.1.10</h3>
+                                    <span id="drawerSubtitle" class="drawer-subtitle">Detalhes do nó</span>
+                                </div>
+                                <button type="button" class="btn-sm" id="btnCloseDrawer" aria-label="Fechar painel">✕</button>
+                            </div>
+                            <div class="drawer-body" id="drawerBody">
+                                <!-- Preenchido dinamicamente -->
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- ====================================================================
+           ABA 2: TABELA DE HOSTS & PORTAS
+           ==================================================================== -->
+                <section id="tab-hosts" class="tab-panel">
+                    <div class="table-header-bar">
+                        <div class="table-header-summary">
+                            Exibindo <strong id="visibleHostsCount" class="summary-strong">0</strong> host(s) online. Clique em um host para ver PTR, OS, scripts NSE, CVEs e portas.
+                        </div>
+                        <div class="table-actions">
+                            <button type="button" class="btn-sm" id="btnExpandAll">Expandir Todos</button>
+                            <button type="button" class="btn-sm" id="btnCollapseAll">Recolher Todos</button>
+                            <button type="button" class="btn-sm btn-primary" id="btnExportJSON">Exportar JSON</button>
+                            <button type="button" class="btn-sm btn-accent" id="btnExportCSV">Exportar CSV</button>
+                        </div>
+                    </div>
+                    <div class="host-list" id="hostListContainer"></div>
+                </section>
+
+                <!-- ====================================================================
+           ABA 3: VULNERABILIDADES & RISCOS DETECTADOS
+           ==================================================================== -->
+                <section id="tab-vulns" class="tab-panel">
+                    <div class="table-header-bar">
+                        <div class="table-header-summary">Resumo consolidado de <strong>CVEs (NSE)</strong> e <strong>alertas de exposição de serviços</strong> encontrados nos hosts online.</div>
+                    </div>
+                    <div class="vuln-summary-grid" id="vulnsSummaryContainer"></div>
+                </section>
+
+                <!-- ====================================================================
+           ABA 4: MATRIZ HOST × PORTA
+           ==================================================================== -->
+                <section id="tab-matrix" class="tab-panel">
+                    <div class="matrix-container" id="matrixContainer"></div>
+                </section>
+
+                <!-- ====================================================================
+           ABA 5: GRÁFICOS DE SERVIÇOS E SISTEMAS OPERACIONAIS
+           ==================================================================== -->
+                <section id="tab-charts" class="tab-panel">
+                    <div class="charts-grid" id="chartsGridContainer"></div>
+                </section>
+
+                <!-- ====================================================================
+           ABA 6: COMPARAÇÃO ENTRE DOIS SCANS XML (DIFF)
+           ==================================================================== -->
+                <section id="tab-diff" class="tab-panel">
+                    <div class="diff-toolbar">
+                        <div class="diff-file-box">
+                            <label for="diffBaseFileInput" class="diff-label">Baseline (Scan Anterior)</label>
+                            <input type="file" id="diffBaseFileInput" accept=".xml,text/xml" class="hidden" />
+                            <div class="diff-file-row">
+                                <button type="button" class="btn-sm" id="btnSelectDiffBase">Selecionar Baseline XML</button>
+                                <span id="diffBaseName" class="diff-file-name">Nenhum arquivo</span>
+                            </div>
+                        </div>
+
+                        <div class="diff-file-box">
+                            <label for="diffTargetFileInput" class="diff-label">Target (Scan Atual)</label>
+                            <input type="file" id="diffTargetFileInput" accept=".xml,text/xml" class="hidden" />
+                            <div class="diff-file-row">
+                                <button type="button" class="btn-sm btn-primary" id="btnSelectDiffTarget">Selecionar Scan Atual XML</button>
+                                <span id="diffTargetName" class="diff-file-name">Usa scan ativo se vazio</span>
+                            </div>
+                        </div>
+
+                        <div class="diff-file-box diff-file-box--action">
+                            <button type="button" class="btn-sm btn-accent" id="btnRunDiff">Executar Comparação</button>
+                        </div>
+                    </div>
+                    <div id="diffResultContainer"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Toast de Notificação -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <footer>
+            Nmap Visual Mapper — Ferramenta client-side para análise visual de XML do Nmap. Use apenas em redes e sistemas autorizados. ·
+            <a href="legal.html" style="color: var(--accent-cyan)">Termos de Uso &amp; Privacidade</a>
+        </footer>
+
+        <script src="assets/js/remediation_advisor.js"></script>
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>

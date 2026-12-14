@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Termos de Uso e Privacidade — Nmap Visual Mapper</title>
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <style>
+            /* Estilos específicos para leitura confortável da página legal */
+            .legal-container {
+                max-width: 920px;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .legal-card {
+                background: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-lg);
+                padding: 1.75rem;
+                box-shadow: var(--shadow-card);
+            }
+
+            .legal-card h2 {
+                font-size: 1.25rem;
+                color: var(--accent-cyan);
+                margin-bottom: 0.75rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .legal-card h3 {
+                font-size: 1rem;
+                color: var(--text-primary);
+                margin-top: 1.15rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .legal-card p,
+            .legal-card li {
+                color: var(--text-secondary);
+                font-size: 0.92rem;
+                line-height: 1.65;
+                margin-bottom: 0.5rem;
+            }
+
+            .legal-card ul {
+                padding-left: 1.35rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .legal-nav-pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-top: 0.5rem;
+            }
+
+            .legal-nav-pills a {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.45rem 0.9rem;
+                background: var(--bg-surface);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-md);
+                color: var(--text-primary);
+                font-size: 0.84rem;
+                font-weight: 500;
+                text-decoration: none;
+                transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+            }
+
+            .legal-nav-pills a:hover,
+            .legal-nav-pills a:focus-visible {
+                border-color: var(--accent-cyan);
+                background: rgba(56, 189, 248, 0.1);
+                color: var(--accent-cyan);
+                transform: translateY(-1px);
+                outline: none;
+            }
+
+            .legal-meta {
+                font-size: 0.8rem;
+                color: var(--text-muted);
+                margin-bottom: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Cabeçalho -->
+        <header>
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>
+                        Nmap Visual Mapper
+                        <span class="brand-badge" id="legalBadge">Termos &amp; Privacidade</span>
+                    </h1>
+                    <p id="legalSubtitle">Transparência, uso responsável e processamento 100% local no navegador</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a
+                    href="index.html"
+                    class="btn-primary"
+                    id="btnBackMapper"
+                    style="
+                        text-decoration: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.45rem;
+                        padding: 0.52rem 0.9rem;
+                        border-radius: var(--radius-md);
+                        font-size: 0.84rem;
+                        font-weight: 600;
+                    "
+                >
+                    ← Voltar ao Mapper
+                </a>
+                <button type="button" id="btnToggleLegalLang" title="Switch language / Alternar idioma (PT / EN)">
+                    <span id="legalLangLabel">PT / EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main>
+            <div class="legal-container">
+                <div class="legal-nav-pills">
+                    <a href="#terms" class="btn-sm" id="pillTerms" style="text-decoration: none">Termos de Uso</a>
+                    <a href="#privacy" class="btn-sm" id="pillPrivacy" style="text-decoration: none">Política de Privacidade</a>
+                </div>
+
+                <!-- Seção Termos de Uso -->
+                <article class="legal-card" id="terms">
+                    <h2 id="termsTitle">Termos de Uso</h2>
+                    <div class="legal-meta" id="termsMeta">Última atualização: 13 de dezembro de 2026</div>
+                    <div id="termsContent">
+                        <p>
+                            O <strong>Nmap Visual Mapper</strong> é uma aplicação web estática e client-side projetada para visualizar, filtrar e inspecionar arquivos XML gerados pela ferramenta Nmap
+                            (<code>-oX</code> ou <code>-oA</code>).
+                        </p>
+
+                        <h3>1. Uso Autorizado e Responsabilidade Legal</h3>
+                        <ul>
+                            <li>
+                                Você concorda em utilizar esta ferramenta e os dados nela analisados exclusivamente em redes, sistemas e ativos de sua propriedade ou para os quais possua autorização
+                                expressa e documentada.
+                            </li>
+                            <li>
+                                O autor e mantenedores do projeto não se responsabilizam por usos indevidos, acessos não autorizados, violações de leis locais ou internacionais ou decisões
+                                operacionais tomadas com base exclusivamente nos resultados exibidos.
+                            </li>
+                        </ul>
+
+                        <h3>2. Natureza Informativa e Heurística</h3>
+                        <ul>
+                            <li>
+                                A identificação de sistemas operacionais, tipos de dispositivos, versões de serviços e alertas de vulnerabilidades/CVEs baseia-se nos dados presentes no XML do Nmap e
+                                em regras heurísticas locais.
+                            </li>
+                            <li>
+                                Alertas heurísticos (como portas de serviços legados ou ausência de HTTPS) indicam <strong>possíveis exposições ou riscos</strong> e não substituem uma auditoria de
+                                segurança aprofundada ou validação manual.
+                            </li>
+                        </ul>
+
+                        <h3>3. Disponibilidade e Licença</h3>
+                        <p>
+                            A aplicação é fornecida "no estado em que se encontra" (<em>as-is</em>), sem garantias explícitas ou implícitas de funcionamento ininterrupto ou isenção de falhas em todos
+                            os formatos de XML.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Seção Política de Privacidade -->
+                <article class="legal-card" id="privacy">
+                    <h2 id="privacyTitle">Política de Privacidade</h2>
+                    <div class="legal-meta" id="privacyMeta">Processamento 100% local (Client-Side)</div>
+                    <div id="privacyContent">
+                        <p>A privacidade dos seus dados de rede é prioridade no <strong>Nmap Visual Mapper</strong>.</p>
+
+                        <h3>1. Nenhum Envio de Arquivos XML a Servidores</h3>
+                        <ul>
+                            <li>
+                                Todos os arquivos XML selecionados ou arrastados para a aplicação são lidos e processados localmente no seu navegador por meio das APIs <code>FileReader</code> e
+                                <code>DOMParser</code>.
+                            </li>
+                            <li>
+                                <strong>Nenhum arquivo XML, endereço IP, registro PTR, porta, resultado de script NSE ou relatório exportado</strong> é enviado, armazenado ou transmitido a servidores
+                                remotos pela aplicação.
+                            </li>
+                        </ul>
+
+                        <h3>2. Cookies, Rastreamento e Armazenamento</h3>
+                        <ul>
+                            <li>A ferramenta não utiliza cookies de publicidade nem scripts de rastreamento comportamental de terceiros.</li>
+                            <li>Exportações em JSON, CSV ou PNG são geradas localmente no navegador e salvas apenas quando você inicia o download.</li>
+                        </ul>
+
+                        <h3>3. Hospedagem Estática (GitHub Pages)</h3>
+                        <p>
+                            Caso você acesse ou hospede esta aplicação em serviços de hospedagem estática como o GitHub Pages, o provedor de infraestrutura pode registrar logs técnicos padrão de
+                            conexão HTTP/TLS (como IP de origem e user-agent ao carregar os arquivos estáticos da página), de acordo com a política do próprio provedor.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <footer>
+            Nmap Visual Mapper — Ferramenta client-side para análise visual de XML do Nmap. Use apenas em redes e sistemas autorizados. ·
+            <a href="legal.html" style="color: var(--accent-cyan)">Termos de Uso &amp; Privacidade</a>
+        </footer>
+
+        <script>
+            (() => {
+                "use strict";
+
+                const CONTENT = {
+                    pt: {
+                        docTitle: "Termos de Uso e Privacidade — Nmap Visual Mapper",
+                        badge: "Termos & Privacidade",
+                        subtitle: "Transparência, uso responsável e processamento 100% local no navegador",
+                        backBtn: "← Voltar ao Mapper",
+                        pillTerms: "Termos de Uso",
+                        pillPrivacy: "Política de Privacidade",
+                        termsTitle: "Termos de Uso",
+                        termsMeta: "Última atualização: 13 de dezembro de 2026",
+                        termsHtml: `
+            <p>O <strong>Nmap Visual Mapper</strong> é uma aplicação web estática e client-side projetada para visualizar, filtrar e inspecionar arquivos XML gerados pela ferramenta Nmap (<code>-oX</code> ou <code>-oA</code>).</p>
+            <h3>1. Uso Autorizado e Responsabilidade Legal</h3>
+            <ul>
+              <li>Você concorda em utilizar esta ferramenta e os dados nela analisados exclusivamente em redes, sistemas e ativos de sua propriedade ou para os quais possua autorização expressa e documentada.</li>
+              <li>O autor e mantenedores do projeto não se responsabilizam por usos indevidos, acessos não autorizados, violações de leis locais ou internacionais ou decisões operacionais tomadas com base exclusivamente nos resultados exibidos.</li>
+            </ul>
+            <h3>2. Natureza Informativa e Heurística</h3>
+            <ul>
+              <li>A identificação de sistemas operacionais, tipos de dispositivos, versões de serviços e alertas de vulnerabilidades/CVEs baseia-se nos dados presentes no XML do Nmap e em regras heurísticas locais.</li>
+              <li>Alertas heurísticos (como portas de serviços legados ou ausência de HTTPS) indicam <strong>possíveis exposições ou riscos</strong> e não substituem uma auditoria de segurança aprofundada ou validação manual.</li>
+            </ul>
+            <h3>3. Disponibilidade e Sem Garantias</h3>
+            <p>A aplicação é fornecida "no estado em que se encontra" (<em>as-is</em>), sem garantias explícitas ou implícitas de funcionamento ininterrupto ou compatibilidade com todas as versões e scripts do Nmap.</p>
+          `,
+                        privacyTitle: "Política de Privacidade",
+                        privacyMeta: "Processamento 100% local (Client-Side)",
+                        privacyHtml: `
+            <p>A privacidade dos seus dados de rede é prioridade no <strong>Nmap Visual Mapper</strong>.</p>
+            <h3>1. Nenhum Envio de Arquivos XML a Servidores</h3>
+            <ul>
+              <li>Todos os arquivos XML selecionados ou arrastados para a aplicação são lidos e processados localmente no seu navegador por meio das APIs <code>FileReader</code> e <code>DOMParser</code>.</li>
+              <li><strong>Nenhum arquivo XML, endereço IP, registro PTR, porta, resultado de script NSE ou relatório exportado</strong> é enviado, armazenado ou transmitido a servidores remotos pela aplicação.</li>
+            </ul>
+            <h3>2. Cookies, Rastreamento e Exportações</h3>
+            <ul>
+              <li>A ferramenta não utiliza cookies de publicidade nem scripts de rastreamento comportamental de terceiros.</li>
+              <li>Exportações em JSON, CSV ou PNG são geradas localmente no navegador e salvas apenas quando você solicita o download.</li>
+            </ul>
+            <h3>3. Hospedagem Estática (GitHub Pages)</h3>
+            <p>Quando hospedada ou acessada em serviços de hospedagem estática como o GitHub Pages, o provedor de infraestrutura pode manter logs técnicos padrão de requisição web (como endereço IP e data/hora de acesso aos arquivos estáticos), conforme a política de privacidade do provedor.</p>
+          `,
+                        footer: "Nmap Visual Mapper — Ferramenta client-side para análise visual de XML do Nmap. Use apenas em redes e sistemas autorizados.",
+                    },
+                    en: {
+                        docTitle: "Terms of Use & Privacy Policy — Nmap Visual Mapper",
+                        badge: "Terms & Privacy",
+                        subtitle: "Transparency, responsible use, and 100% local browser processing",
+                        backBtn: "← Back to Mapper",
+                        pillTerms: "Terms of Use",
+                        pillPrivacy: "Privacy Policy",
+                        termsTitle: "Terms of Use",
+                        termsMeta: "Last updated: December 13, 2026",
+                        termsHtml: `
+            <p><strong>Nmap Visual Mapper</strong> is a static, client-side web application designed to visualize, filter, and inspect XML files generated by Nmap (<code>-oX</code> or <code>-oA</code>).</p>
+            <h3>1. Authorized Use & Legal Responsibility</h3>
+            <ul>
+              <li>You agree to use this tool and any data analyzed within it strictly on networks, systems, and assets that you own or for which you have explicit, documented authorization.</li>
+              <li>The author and maintainers of this project are not liable for misuse, unauthorized access, violations of local or international laws, or operational decisions made solely based on displayed results.</li>
+            </ul>
+            <h3>2. Informational & Heuristic Nature</h3>
+            <ul>
+              <li>Operating system detection, device classification, service versions, and vulnerability/CVE alerts rely on the Nmap XML output and local heuristic rules.</li>
+              <li>Heuristic alerts (such as legacy service ports or missing HTTPS) indicate <strong>potential exposure or risk</strong> and do not replace a thorough security assessment or manual verification.</li>
+            </ul>
+            <h3>3. Availability & No Warranty</h3>
+            <p>The application is provided "as-is", without express or implied warranties of uninterrupted availability or compatibility with every Nmap version or NSE script format.</p>
+          `,
+                        privacyTitle: "Privacy Policy",
+                        privacyMeta: "100% Local Processing (Client-Side)",
+                        privacyHtml: `
+            <p>Your network data privacy is a core principle of <strong>Nmap Visual Mapper</strong>.</p>
+            <h3>1. No XML Uploads to Remote Servers</h3>
+            <ul>
+              <li>All XML files selected or dropped into the application are read and parsed locally in your browser using the <code>FileReader</code> and <code>DOMParser</code> APIs.</li>
+              <li><strong>No XML file, IP address, PTR record, port, NSE script output, or exported report</strong> is uploaded, stored, or transmitted to remote servers by this application.</li>
+            </ul>
+            <h3>2. Cookies, Tracking & Exports</h3>
+            <ul>
+              <li>This tool does not use advertising cookies or third-party behavioral tracking scripts.</li>
+              <li>JSON, CSV, and PNG exports are generated locally in your browser and saved only when you trigger a download.</li>
+            </ul>
+            <h3>3. Static Hosting (GitHub Pages)</h3>
+            <p>When hosted or accessed on static hosting platforms such as GitHub Pages, the hosting provider may record standard web request logs (such as IP address and timestamp when fetching static page assets) according to the provider's own privacy policy.</p>
+          `,
+                        footer: "Nmap Visual Mapper — Client-side visual analyzer for Nmap XML. Use only on authorized networks and systems.",
+                    },
+                };
+
+                let lang = "pt";
+
+                function renderLang(nextLang) {
+                    lang = nextLang === "en" ? "en" : "pt";
+                    const d = CONTENT[lang];
+                    document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+                    document.title = d.docTitle;
+                    document.getElementById("legalBadge").textContent = d.badge;
+                    document.getElementById("legalSubtitle").textContent = d.subtitle;
+                    document.getElementById("btnBackMapper").textContent = d.backBtn;
+                    document.getElementById("legalLangLabel").textContent = lang === "en" ? "EN / PT" : "PT / EN";
+                    document.getElementById("pillTerms").textContent = d.pillTerms;
+                    document.getElementById("pillPrivacy").textContent = d.pillPrivacy;
+                    document.getElementById("termsTitle").textContent = d.termsTitle;
+                    document.getElementById("termsMeta").textContent = d.termsMeta;
+                    document.getElementById("termsContent").innerHTML = d.termsHtml;
+                    document.getElementById("privacyTitle").textContent = d.privacyTitle;
+                    document.getElementById("privacyMeta").textContent = d.privacyMeta;
+                    document.getElementById("privacyContent").innerHTML = d.privacyHtml;
+                    document.querySelector("footer").textContent = d.footer;
+                }
+
+                document.getElementById("btnToggleLegalLang").addEventListener("click", () => {
+                    renderLang(lang === "pt" ? "en" : "pt");
+                });
+            })();
+        </script>
+    </body>
+</html>
