@@ -1481,3 +1481,365 @@ BARRA DE ABAS E FILTROS
     border-color: var(--accent-rose);
     color: #ffffff;
 }
+
+/* ==========================================================================
+   RESPONSIVIDADE COMPLETA (NOTEBOOK, TABLET E CELULAR)
+   ========================================================================== */
+
+/* Corrige estouro horizontal global */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Garante que gráficos nunca estourem a tela do celular */
+.charts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+/* Scroll suave nas abas em telas menores */
+.tabs-bar {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.tabs {
+    width: max-content;
+    min-width: 100%;
+}
+
+/* Tabelas e matriz com scroll horizontal seguro */
+.ports-table-wrap,
+.matrix-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ajustes para Notebooks menores / Tablets (até 1024px) */
+@media (max-width: 1024px) {
+    header,
+    main,
+    footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .topology-wrapper {
+        height: 540px;
+    }
+
+    .host-drawer {
+        width: 360px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Ajustes para Celulares e Tablets em retrato (até 768px) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        position: static; /* Evita que o header sticky cubra metade da tela no mobile */
+    }
+
+    .brand {
+        align-items: flex-start;
+    }
+
+    .brand h1 {
+        font-size: 1.05rem;
+        flex-wrap: wrap;
+    }
+
+    .brand p {
+        font-size: 0.75rem;
+    }
+
+    .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .header-actions button,
+    .header-actions a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.78rem;
+        padding: 0.5rem 0.65rem;
+    }
+
+    .dropzone {
+        padding: 1.5rem 1rem;
+    }
+
+    .dropzone.compact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .stat-card {
+        padding: 0.75rem 0.85rem;
+    }
+
+    .stat-info strong {
+        font-size: 1.35rem;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Abas e filtros */
+    .toolbar {
+        padding: 0.65rem;
+    }
+
+    .tab-btn {
+        font-size: 0.76rem;
+        padding: 0.45rem 0.65rem;
+    }
+
+    .table-header-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .table-actions button {
+        justify-content: center;
+    }
+
+    /* Topologia no mobile: controles e legenda sem esmagar o canvas */
+    .topology-wrapper {
+        height: 460px;
+    }
+
+    .canvas-controls {
+        top: 0.5rem;
+        left: 0.5rem;
+        right: 0.5rem;
+        padding: 0.35rem;
+        gap: 0.3rem;
+        justify-content: space-between;
+    }
+
+    .canvas-controls .btn-sm {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .canvas-legend {
+        bottom: 0.5rem;
+        left: 0.5rem;
+        right: 0.5rem;
+        padding: 0.45rem 0.6rem;
+        gap: 0.45rem 0.75rem;
+        font-size: 0.68rem;
+        max-height: 92px;
+        overflow-y: auto;
+    }
+
+    .legend-item--note {
+        width: 100%;
+    }
+
+    /* Drawer vira tela cheia no celular */
+    .host-drawer {
+        width: 100%;
+        border-left: none;
+    }
+
+    .kv-grid {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+
+    .kv-label {
+        margin-top: 0.35rem;
+        font-size: 0.74rem;
+    }
+
+    /* Cards de hosts */
+    .host-card-header {
+        padding: 0.75rem 0.85rem;
+    }
+
+    .host-ip {
+        font-size: 0.92rem;
+    }
+
+    .host-os-tag {
+        max-width: 100%;
+        word-break: break-word;
+    }
+
+    /* Diff */
+    .diff-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.85rem;
+    }
+
+    .diff-file-box {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .diff-file-box--action button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .diff-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Toast */
+    .toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        text-align: center;
+    }
+}
+
+/* Celulares muito pequenos (até 480px) */
+@media (max-width: 480px) {
+    .stats-grid,
+    .diff-cards,
+    .header-actions,
+    .table-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .topology-wrapper {
+        height: 400px;
+    }
+
+    .canvas-controls {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+    }
+
+    .canvas-controls .btn-sm {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .vuln-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================================
+   NAVEGAÇÃO COMPLETA NO MOBILE (SEM ARRASTAR) + AJUSTE DA MATRIZ
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Navegação visível inteira no celular, sem scroll lateral */
+    .tabs-bar {
+        overflow-x: visible;
+        padding-bottom: 0.5rem;
+    }
+
+    .tabs {
+        width: 100%;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+    }
+
+    .tab-btn {
+        width: 100%;
+        justify-content: flex-start;
+        white-space: normal;
+        text-align: left;
+        line-height: 1.2;
+        padding: 0.5rem 0.55rem;
+        font-size: 0.74rem;
+    }
+
+    .tab-btn svg {
+        flex-shrink: 0;
+    }
+
+    /* Matriz Host × Porta: mantém rolagem só nela, com células compactas */
+    .matrix-container {
+        max-height: 70vh;
+        border-radius: var(--radius-md);
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+        padding: 0.42rem 0.48rem;
+        font-size: 0.72rem;
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+        max-width: 132px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+@media (max-width: 420px) {
+    .tabs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   AJUSTE APENAS DA MATRIZ HOST × PORTA NO CELULAR
+   ========================================================================== */
+@media (max-width: 768px) {
+    .matrix-container {
+        max-height: 65vh;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .matrix-table {
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+        padding: 0.38rem 0.45rem;
+        font-size: 0.7rem;
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.72rem;
+    }
+}
